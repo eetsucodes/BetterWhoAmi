@@ -12,7 +12,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Build with make
         run: make
@@ -23,13 +23,12 @@ jobs:
           ./whoami --help
           ./whoami
 
-          
           if ./whoami extra_arg 2>/dev/null; then
             echo "Expected failure on extra argument"
             exit 1
           fi
 
-      - name: install and uninstall
+      - name: Test install and uninstall targets
         run: |
           make install PREFIX=/tmp/test-prefix
           test -x /tmp/test-prefix/bin/whoami
