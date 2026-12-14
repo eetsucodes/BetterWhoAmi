@@ -1,0 +1,42 @@
+.Dd December 14, 2026
+.Dt WHOAMI 1
+.Os
+.Sh NAME
+.Nm whoami
+.Nd print user name and full name
+.Sh SYNOPSIS
+.Nm
+.Op Fl -help
+.Op Fl -version
+.Sh DESCRIPTION
+The
+.Nm
+utility displays the user name associated with the current effective user ID,
+followed by the user's full name (extracted from the GECOS field) in parentheses
+if available.
+.Pp
+If the GECOS field is empty or contains no name before the first comma, only the
+user name is printed.
+.Pp
+The options are as follows:
+.Bl -tag -width "--version"
+.It Fl -help
+Display usage info and exit.
+.It Fl -version
+Output version info and exit.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Display the current effective user and full name:
+.Bd -literal -offset indent
+$ whoami
+dev (Testing Man)
+.Ed
+.Sh SEE ALSO
+.Xr chfn 1 ,
+.Xr id 1 ,
+.Xr geteuid 2 ,
+.Xr getpwuid_r 3 ,
+.Xr passwd 5
+
