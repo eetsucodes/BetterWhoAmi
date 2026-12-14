@@ -23,6 +23,12 @@ install: $(TARGET) $(MAN)
 	install -d "$(DESTDIR)$(MANDIR)"
 	install -m 644 $(MAN) "$(DESTDIR)$(MANDIR)/$(MAN)"
 
+test: $(TARGET)
+	./$(TARGET) --version
+	./$(TARGET) --help
+	./$(TARGET)
+	@! ./$(TARGET) extra_arg 2>/dev/null
+
 uninstall:
 	rm -f "$(DESTDIR)$(BINDIR)/$(TARGET)"
 	rm -f "$(DESTDIR)$(MANDIR)/$(MAN)"
