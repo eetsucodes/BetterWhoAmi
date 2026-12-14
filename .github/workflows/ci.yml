@@ -1,0 +1,46 @@
+name: C CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build with make
+        run: make
+
+      - name: Verify CLI flags and exit codes
+        run: |
+          ./whoami --version
+          ./whoami --help
+          ./whoami
+
+          
+          if ./whoami extra_arg 2>/dev/null; then
+            echo "Expected failure on extra argument"
+            exit 1
+          fi
+
+      - name: install and uninstall
+        run: |
+          make install PREFIX=/tmp/test-prefix
+          test -x /tmp/test-prefix/bin/whoami
+          test -f /tmp/test-prefix/share/man/man1/whoami.1
+
+          make uninstall PREFIX=/tmp/test-prefix
+          test ! -e /tmp/test-prefix/bin/whoami
+          test ! -e /tmp/test-prefix/share/man/man1/whoami.1
+
+      - name: Test clean target
+        run: |
+          make clean
+          test ! -e whoami
+
